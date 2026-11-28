@@ -20,9 +20,9 @@
 #include "main.h"
 #include "usart.h"
 #include "gpio.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "bootloader.h"
 
 /* USER CODE END Includes */
 
@@ -66,7 +66,6 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -89,7 +88,13 @@ int main(void)
   MX_GPIO_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
+	for(int i = 0; i<6; i++){
 
+			  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+			  HAL_Delay(150);
+
+		  }
+  jump_to_app(APP_START_ADDR);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -99,12 +104,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  for(int i = 0; i<=3; i++){
-
-		  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
-		  HAL_Delay(50);
-
-	  }
+	  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_14, SET);
   }
   /* USER CODE END 3 */
 }

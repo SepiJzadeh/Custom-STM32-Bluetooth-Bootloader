@@ -25,6 +25,26 @@ void jump_to_app(uint32_t app_addr){
 
 	uint32_t app_reset_addr = *(volatile uint32_t *)(app_addr + 4U);
 
+	__disable_irq();					//silence interrupts
+
+	SysTick->CTRL = 0;			//zeros out the registers for when the new app starts
+	SysTick->LOAD = 0;
+	SysTick->VAL  = 0;
+
+	HAL_RCC_DeInit();
+	HAL_DeInit();
+
+
+	typedef void (*pFunction)(void);
+	static pFunction app_entry;
+
+	app_entry = (pFunction)app_reset_addr;
+
+	SCB->VTOR = app_addr;
+	__set_MSP(app_msp);
+
+	__enable_irq();
+	app_entry();
 
 
 
