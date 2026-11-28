@@ -99,6 +99,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	  for(int i = 0; i<=3; i++){
+
+		  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+		  HAL_Delay(50);
+
+	  }
   }
   /* USER CODE END 3 */
 }
