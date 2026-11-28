@@ -7,7 +7,8 @@
 
 #include "bootloader.h"
 #include "stm32f4xx_hal.h"
-
+#include "uart_ring.h"
+#include "usart.h"
 
 
 void jump_to_app(uint32_t app_addr){
@@ -45,6 +46,31 @@ void jump_to_app(uint32_t app_addr){
 
 	__enable_irq();
 	app_entry();
+
+
+
+}
+
+
+uint8_t byte;
+
+void bootloader_loop(void){
+
+	uart_ring_init(&huart3);
+
+	while(1){
+
+		if(uart_ring_read(&byte)){
+
+			uart_ring_write(&byte, 1);
+			HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
+
+		}
+
+
+
+	}
+
 
 
 

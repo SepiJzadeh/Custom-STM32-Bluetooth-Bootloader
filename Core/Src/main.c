@@ -18,8 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
 #include "usart.h"
 #include "gpio.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "bootloader.h"
@@ -86,15 +88,24 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
+  int user_button = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13);
+
+  if (user_button == 1){
+	  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, SET);
+	  bootloader_loop();
+  }
+  else{
 	for(int i = 0; i<6; i++){
 
 			  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
 			  HAL_Delay(150);
 
 		  }
-  jump_to_app(APP_START_ADDR);
+	jump_to_app(APP_START_ADDR);
+  }
   /* USER CODE END 2 */
 
   /* Infinite loop */
