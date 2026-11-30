@@ -2,6 +2,8 @@
 
 An asynchronous, DMA-driven custom bootloader for **STM32F4** microcontrollers (specifically **NUCLEO-F439ZI**, ARM Cortex-M4). Designed for wireless Over-The-Air (OTA) and wired firmware deployment via serial interfaces (HC-05 / BLE modules or ST-LINK VCP).
 
+> **Status — Work in Progress:** This is an ongoing personal hobby project built for hands-on embedded learning rather than production use. Bootloader jumping and circular DMA UART reception are working; the binary packet protocol and internal Flash programming are still under active development.
+
 ---
 
 ## 🌟 Features
